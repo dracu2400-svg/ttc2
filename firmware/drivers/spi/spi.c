@@ -121,10 +121,30 @@ int spi_select_slave(spi_port_t port, spi_cs_t cs, bool active)
     switch(port)
     {
         case SPI_PORT_0:
-            /* TODO: Define the CS pins of port 0 */
+            switch(cs)
+            {
+                case SPI_CS_NONE:                                             break;
+                default:
+                #if defined(CONFIG_DRIVERS_DEBUG_ENABLED) && (CONFIG_DRIVERS_DEBUG_ENABLED == 1)
+                    sys_log_print_event_from_module(SYS_LOG_ERROR, SPI_MODULE_NAME, "Error selecting a slave from port 0: CS pins not configured!");
+                    sys_log_new_line();
+                #endif /* CONFIG_DRIVERS_DEBUG_ENABLED */
+                    err = -1;   /* CS pins not configured for this port */
+                    break;
+            }
             break;
         case SPI_PORT_1:
-            /* TODO: Define the CS pins of port 1 */
+            switch(cs)
+            {
+                case SPI_CS_NONE:                                             break;
+                default:
+                #if defined(CONFIG_DRIVERS_DEBUG_ENABLED) && (CONFIG_DRIVERS_DEBUG_ENABLED == 1)
+                    sys_log_print_event_from_module(SYS_LOG_ERROR, SPI_MODULE_NAME, "Error selecting a slave from port 1: CS pins not configured!");
+                    sys_log_new_line();
+                #endif /* CONFIG_DRIVERS_DEBUG_ENABLED */
+                    err = -1;   /* CS pins not configured for this port */
+                    break;
+            }
             break;
         case SPI_PORT_2:
             switch(cs)
@@ -157,10 +177,30 @@ int spi_select_slave(spi_port_t port, spi_cs_t cs, bool active)
             }
             break;
         case SPI_PORT_4:
-            /* TODO: Define the CS pins of port 4 */
+            switch(cs)
+            {
+                case SPI_CS_NONE:                                             break;
+                default:
+                #if defined(CONFIG_DRIVERS_DEBUG_ENABLED) && (CONFIG_DRIVERS_DEBUG_ENABLED == 1)
+                    sys_log_print_event_from_module(SYS_LOG_ERROR, SPI_MODULE_NAME, "Error selecting a slave from port 4: CS pins not configured!");
+                    sys_log_new_line();
+                #endif /* CONFIG_DRIVERS_DEBUG_ENABLED */
+                    err = -1;   /* CS pins not configured for this port */
+                    break;
+            }
             break;
         case SPI_PORT_5:
-            /* TODO: Define the CS pins of port 5 */
+            switch(cs)
+            {
+                case SPI_CS_NONE:                                             break;
+                default:
+                #if defined(CONFIG_DRIVERS_DEBUG_ENABLED) && (CONFIG_DRIVERS_DEBUG_ENABLED == 1)
+                    sys_log_print_event_from_module(SYS_LOG_ERROR, SPI_MODULE_NAME, "Error selecting a slave from port 5: CS pins not configured!");
+                    sys_log_new_line();
+                #endif /* CONFIG_DRIVERS_DEBUG_ENABLED */
+                    err = -1;   /* CS pins not configured for this port */
+                    break;
+            }
             break;
         default:
         #if defined(CONFIG_DRIVERS_DEBUG_ENABLED) && (CONFIG_DRIVERS_DEBUG_ENABLED == 1)
